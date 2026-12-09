@@ -50,15 +50,13 @@ export default function RankingTable({
       {emptyMessage ? (
         <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-12 text-center">
           <p className="text-sm text-gray-600">{emptyMessage}</p>
-          {emptyMessage.startsWith("조건에") && (
-            <button
-              type="button"
-              onClick={onReset}
-              className="mt-3 rounded border border-gray-300 bg-white px-3 py-1 text-sm text-gray-700 hover:bg-gray-50"
-            >
-              필터 초기화
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onReset}
+            className="mt-3 rounded border border-gray-300 bg-white px-3 py-1 text-sm text-gray-700 hover:bg-gray-50"
+          >
+            필터 초기화
+          </button>
         </div>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-gray-200">

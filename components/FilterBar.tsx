@@ -103,22 +103,6 @@ export default function FilterBar({
           </option>
         ))}
       </select>
-      <label className="flex cursor-pointer items-center gap-1 text-sm text-gray-600">
-        <input
-          type="checkbox"
-          checked={filters.recentOnly}
-          onChange={(e) => onChange({ recentOnly: e.target.checked })}
-        />
-        1년 내 평가만
-      </label>
-      <label className="flex cursor-pointer items-center gap-1 text-sm text-gray-600">
-        <input
-          type="checkbox"
-          checked={filters.favoritesOnly}
-          onChange={(e) => onChange({ favoritesOnly: e.target.checked })}
-        />
-        관심 회사만
-      </label>
       <div className="ml-auto flex gap-2">
         <button
           type="button"

@@ -74,6 +74,12 @@
   - CSV에 이슈·인수합병 열 추가, 자료 안내에 재무제표·이슈·인수합병 설명 추가
   - 샘플 띠 문구 확장: "…실제 시공능력평가·신용등급·재무제표·이슈·인수합병 정보가 아닙니다."
   - PRD.md v1.1, README.md 반영
+- (3++) 사용자 요청 변경 — PRD v1.2 (2026-12-09): "1년 내 평가만"·"관심 회사만" 체크박스 삭제
+  - `FilterBar`에서 체크박스 2개 삭제, `lib/table.ts`의 `recentOnly`·`favoritesOnly` 삭제, `lib/rules.ts`의 `isRecentlyRated` 삭제
+  - 관심 회사 0개 안내 문구 삭제. ☆/★ 관심 표시 자체는 그대로 둠 (표·상세에서 표시·저장)
+  - 예전에 저장된 필터 상태에 삭제된 항목이 있어도 무시하도록 `Dashboard`의 불러오기 수정
+  - "1년 경과" 표시(날짜 회색·경고 문구)는 그대로 둠
+  - GitHub 업로드 완료 (main)
 - GitHub 업로드 (2026-12-09): https://github.com/cotj5953-pixel/myapp2 `main` 브랜치, 첫 커밋 98a8705
   - 커밋 작성자(이 폴더에만 설정): cotj5953-pixel / cotj5953-pixel@users.noreply.github.com (실제 이메일 비공개)
 

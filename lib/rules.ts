@@ -20,11 +20,6 @@ export function isOverOneYear(ratedDate: string | null, today: string): boolean 
   return (now - rated) / DAY_MS > 365;
 }
 
-// 1년 내 평가: 평가일이 있고 1년이 지나지 않은 경우
-export function isRecentlyRated(c: Contractor, today: string): boolean {
-  return c.lastRatedDate !== null && !isOverOneYear(c.lastRatedDate, today);
-}
-
 // ───────── 등급 순서 ─────────
 
 // 회사채·ICR 등급 (높은 것부터). PRD 범위는 AA+ ~ BB- 이고, 앞뒤 등급은 실제 데이터 대비용.

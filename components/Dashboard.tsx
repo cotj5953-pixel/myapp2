@@ -5,7 +5,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildCsv, csvFileName, downloadCsv } from "@/lib/csv";
 import type { Contractor } from "@/lib/data";
-import { useFavorites } from "@/lib/favorites";
 import {
   applyFilters,
   DEFAULT_FILTERS,
@@ -32,7 +31,10 @@ function loadView(): SavedView | null {
     if (!raw) return null;
     const saved = JSON.parse(raw) as Partial<SavedView>;
     return {
-      filters: { ...DEFAULT_FILTERS, ...saved.filters },
+      // 저장된 값 중 지금 있는 필터 항목만 가져옴 (예전에 있던 항목은 무시)
+      filters: Object.fromEntries(
+        Object.entries(DEFAULT_FILTERS).map(([k, v]) => [k, saved.filters?.[k as keyof Filters] ?? v]),
+      ) as unknown as Filters,
       sort: saved.sort && saved.sort.key in FIRST_DIR ? saved.sort : DEFAULT_SORT,
     };
   } catch {
@@ -52,7 +54,6 @@ export default function Dashboard({ contractors, today }: { contractors: Contrac
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
   const [restored, setRestored] = useState(false); // 불러오기가 끝나기 전에는 저장하지 않음
-  const { favorites } = useFavorites();
 
   // 처음 열 때 이전 필터·정렬 상태 불러오기
   useEffect(() => {
@@ -70,16 +71,11 @@ export default function Dashboard({ contractors, today }: { contractors: Contrac
   }, [restored, filters, sort]);
 
   const rows = useMemo(
-    () => sortContractors(applyFilters(contractors, filters, favorites, today), sort),
-    [contractors, filters, favorites, today, sort],
+    () => sortContractors(applyFilters(contractors, filters), sort),
+    [contractors, filters, sort],
   );
 
-  const emptyMessage =
-    filters.favoritesOnly && favorites.size === 0
-      ? "관심 회사가 없습니다. 표에서 ☆를 눌러 추가하세요."
-      : rows.length === 0
-        ? "조건에 맞는 회사가 없습니다."
-        : null;
+  const emptyMessage = rows.length === 0 ? "조건에 맞는 회사가 없습니다." : null;
 
   const reset = () => setFilters(DEFAULT_FILTERS);
 

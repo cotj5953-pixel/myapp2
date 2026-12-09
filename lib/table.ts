@@ -6,7 +6,6 @@ import {
   gradeOrder,
   hasRating,
   inRankRange,
-  isRecentlyRated,
   type ChangeKind,
   type GradeBucket,
   type RankRangeLabel,
@@ -19,8 +18,6 @@ export interface Filters {
   range: "전체" | RankRangeLabel;
   change: "전체" | ChangeKind;
   grade: GradeFilter;
-  recentOnly: boolean; // 1년 내 평가만
-  favoritesOnly: boolean; // 관심 회사만
 }
 
 export const DEFAULT_FILTERS: Filters = {
@@ -28,8 +25,6 @@ export const DEFAULT_FILTERS: Filters = {
   range: "전체",
   change: "전체",
   grade: "전체",
-  recentOnly: false,
-  favoritesOnly: false,
 };
 
 export type SortKey = "rank" | "change" | "name" | "amount" | "best" | "kis" | "kr" | "nice" | "date";
@@ -54,12 +49,7 @@ export const FIRST_DIR: Record<SortKey, SortDir> = {
   date: "desc",
 };
 
-export function applyFilters(
-  rows: Contractor[],
-  f: Filters,
-  favorites: Set<string>,
-  today: string,
-): Contractor[] {
+export function applyFilters(rows: Contractor[], f: Filters): Contractor[] {
   const q = f.search.trim().toLowerCase();
   return rows.filter((c) => {
     if (q && !c.name.toLowerCase().includes(q)) return false;
@@ -67,8 +57,6 @@ export function applyFilters(
     if (f.change !== "전체" && changeKind(c) !== f.change) return false;
     if (f.grade === "등급 보유" && !hasRating(c)) return false;
     if (f.grade !== "전체" && f.grade !== "등급 보유" && gradeBucket(c) !== f.grade) return false;
-    if (f.recentOnly && !isRecentlyRated(c, today)) return false;
-    if (f.favoritesOnly && !favorites.has(c.name)) return false;
     return true;
   });
 }
