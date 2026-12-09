@@ -74,15 +74,17 @@
   - CSV에 이슈·인수합병 열 추가, 자료 안내에 재무제표·이슈·인수합병 설명 추가
   - 샘플 띠 문구 확장: "…실제 시공능력평가·신용등급·재무제표·이슈·인수합병 정보가 아닙니다."
   - PRD.md v1.1, README.md 반영
+- GitHub 업로드 (2026-12-09): https://github.com/cotj5953-pixel/myapp2 `main` 브랜치, 첫 커밋 98a8705
+  - 커밋 작성자(이 폴더에만 설정): cotj5953-pixel / cotj5953-pixel@users.noreply.github.com (실제 이메일 비공개)
 
 ## 진행 중
 -
 
 ## 다음 할 것
-- 사용자 확인 후 (4) 다듬기: 모바일 레이아웃 점검, 로딩 스켈레톤, 데이터 오류 + [다시 시도], 없는 순위 안내 화면, git 저장소 → GitHub → Vercel 배포
+- 사용자 확인 후 (4) 다듬기: 모바일 레이아웃 점검, 로딩 스켈레톤, 데이터 오류 + [다시 시도], 없는 순위 안내 화면, Vercel 배포 확인
 
 ## 미해결 이슈
-- 아직 git 저장소가 아님 → GitHub/Vercel 연결 전(늦어도 4단계)에 `git init` 필요
+- Vercel 연결은 아직 안 함 (4단계). Vercel에서 위 GitHub 저장소를 연결하면 자동 배포
 
 ## 메모 (결정 사항·주의할 점)
 - 폴더 이름(`my app2`)에 공백이 있어 `create-next-app` 대신 설정 파일을 직접 만들어 프로젝트를 구성함. npm 패키지 이름은 `contractor-dashboard`.
