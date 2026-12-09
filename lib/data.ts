@@ -33,6 +33,18 @@ export interface MergerEvent {
   description: string;
 }
 
+// 시공이력 (공사 1건)
+export interface Project {
+  name: string; // 공사명
+  usage: string | null; // 용도 (주택·오피스·지식산업센터·물류센터·호텔·토목 등)
+  location: string | null; // 소재지
+  clientType: string | null; // 발주처 구분
+  contractAmount: number | null; // 계약금액 (억원)
+  startDate: string | null; // 착공일
+  endDate: string | null; // 준공일 (시공 중이면 준공 예정일)
+  status: "준공" | "시공중" | null;
+}
+
 export interface Contractor {
   rank: number; // 순위
   prevRank: number | null; // 전년순위
@@ -52,6 +64,7 @@ export interface Contractor {
   financials: Financial[]; // 연도 오름차순 (최근 3년)
   issues: Issue[]; // 최근 일자부터
   mergers: MergerEvent[]; // 최근 일자부터
+  projects: Project[]; // 착공일 최근부터
 }
 
 export interface ContractorData {
@@ -78,6 +91,16 @@ interface RawRow {
   재무?: RawFinancial[];
   이슈?: { 일자?: string; 구분?: string; 내용?: string }[];
   인수합병?: { 일자?: string; 구분?: string; 상대회사?: string; 내용?: string }[];
+  시공이력?: {
+    공사명?: string;
+    용도?: string;
+    소재지?: string;
+    발주처구분?: string;
+    계약금액_억원?: number | "";
+    착공일?: string;
+    준공일?: string;
+    상태?: string;
+  }[];
 }
 
 interface RawFinancial {
@@ -162,6 +185,19 @@ function toContractor(row: RawRow): Contractor {
         description: text(x.내용) ?? "",
       }))
       .sort(byDateDesc),
+    projects: (Array.isArray(row.시공이력) ? row.시공이력 : [])
+      .filter((x) => text(x.공사명) !== null)
+      .map((x) => ({
+        name: text(x.공사명) as string,
+        usage: text(x.용도),
+        location: text(x.소재지),
+        clientType: text(x.발주처구분),
+        contractAmount: num(x.계약금액_억원),
+        startDate: text(x.착공일),
+        endDate: text(x.준공일),
+        status: oneOf(x.상태, ["준공", "시공중"] as const),
+      }))
+      .sort((a, b) => (b.startDate ?? "").localeCompare(a.startDate ?? "")),
   };
 }
 

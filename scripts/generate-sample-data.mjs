@@ -198,6 +198,76 @@ for (const row of rows) {
   row.인수합병 = mna;
 }
 
+// ───────── 추가 항목: 시공이력 (가상 공사) ─────────
+// 앞의 값이 바뀌지 않도록 맨 뒤에서 난수를 이어서 씁니다.
+
+const AREAS = [
+  "서울 강남구", "서울 송파구", "서울 마포구", "서울 영등포구", "서울 성동구",
+  "경기 화성시", "경기 평택시", "경기 김포시", "경기 용인시", "경기 수원시",
+  "인천 연수구", "부산 해운대구", "대구 수성구", "대전 유성구", "광주 서구",
+  "세종시", "충남 천안시", "경남 창원시",
+];
+const PROJECT_TYPES = [
+  { 용도: "주택", weight: 0.45 },
+  { 용도: "오피스", weight: 0.12 },
+  { 용도: "지식산업센터", weight: 0.1 },
+  { 용도: "물류센터", weight: 0.1 },
+  { 용도: "호텔", weight: 0.06 },
+  { 용도: "토목", weight: 0.17 },
+];
+// 용도별 발주처 구분
+const CLIENTS_BY_TYPE = {
+  주택: ["민간 시행사", "민간 시행사", "재건축·재개발 조합", "공공기관"],
+  토목: ["공공기관", "지자체"],
+};
+const DEFAULT_CLIENTS = ["민간 시행사"];
+
+function pickType() {
+  let r = rand();
+  for (const t of PROJECT_TYPES) {
+    if ((r -= t.weight) < 0) return t.용도;
+  }
+  return "주택";
+}
+
+function addMonths(dateStr, months) {
+  const d = new Date(dateStr + "T00:00:00Z");
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d.toISOString().slice(0, 10);
+}
+
+for (const row of rows) {
+  const rank = row.순위;
+  const count = rank <= 10 ? 8 : rank <= 30 ? 6 : rank <= 60 ? 5 : 3 + Math.floor(rand() * 2);
+  const projects = [];
+  for (let k = 0; k < count; k++) {
+    const type = pickType();
+    const area = pick(AREAS);
+    const amount = Math.max(30, round10(row.시공능력평가액_억원 * (0.003 + rand() * 0.027)));
+    const start = randomDateBetween(2019, 1, 2026, 6);
+    const end = addMonths(start, 18 + Math.floor(rand() * 25));
+    let name;
+    if (type === "주택") name = `${area} 공동주택 신축공사 (${Math.max(50, Math.round(amount / 3 / 10) * 10)}세대)`;
+    else if (type === "오피스") name = `${area} 업무시설 신축공사`;
+    else if (type === "지식산업센터") name = `${area} 지식산업센터 신축공사`;
+    else if (type === "물류센터") name = `${area} 물류센터 신축공사`;
+    else if (type === "호텔") name = `${area} 관광호텔 신축공사`;
+    else name = `${area} ${pick(["도로 확장공사", "교량 건설공사", "하수관로 정비공사", "택지 조성공사"])}`;
+    projects.push({
+      공사명: name,
+      용도: type,
+      소재지: area,
+      발주처구분: pick(CLIENTS_BY_TYPE[type] ?? DEFAULT_CLIENTS),
+      계약금액_억원: amount,
+      착공일: start,
+      준공일: end, // 시공 중이면 준공 예정일
+      상태: end <= BASE_DATE ? "준공" : "시공중",
+    });
+  }
+  projects.sort((a, b) => b.착공일.localeCompare(a.착공일));
+  row.시공이력 = projects;
+}
+
 const output = {
   _note: "가상 회사 100개사로 만든 샘플 데이터입니다. 실제 시공능력평가·신용등급이 아닙니다.",
   기준일: BASE_DATE,

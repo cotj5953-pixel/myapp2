@@ -17,7 +17,8 @@ export default function DashboardPage() {
           상위 {contractors.length}개사 · 데이터 기준일 {baseDate ?? "–"}
         </p>
       </div>
-      <Dashboard contractors={contractors} today={today} />
+      {/* 재무제표·시공이력은 표에서 쓰지 않으므로 빼고 보내 화면 데이터 크기를 줄임 */}
+      <Dashboard contractors={contractors.map((c) => ({ ...c, financials: [], projects: [] }))} today={today} />
     </div>
   );
 }

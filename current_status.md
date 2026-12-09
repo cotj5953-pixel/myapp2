@@ -80,6 +80,12 @@
   - 예전에 저장된 필터 상태에 삭제된 항목이 있어도 무시하도록 `Dashboard`의 불러오기 수정
   - "1년 경과" 표시(날짜 회색·경고 문구)는 그대로 둠
   - GitHub 업로드 완료 (main)
+- (3+++) 사용자 요청 변경 — PRD v1.3 (2026-12-09): 회사 상세에 시공이력 추가 — GitHub 업로드 완료 (main)
+  - 샘플 데이터: 모든 회사에 `시공이력` 3~8건(총 489건). 순위가 높을수록 건수·금액이 큼. 기존 항목 값은 그대로(비교 확인)
+  - `lib/data.ts`: `Project` 타입, `projects`(착공일 최근 순)
+  - `components/ProjectHistory.tsx`: 요약 한 줄 + 표(상태·공사명·용도·발주처·계약금액·공사기간). 상세 화면에서 재무제표 바로 아래
+  - 대시보드에 보내는 데이터에서 재무·시공이력을 빼서 화면 데이터 크기를 줄임(`app/page.tsx`)
+  - 자료 안내·샘플 띠·PRD·README에 시공이력 반영
 - GitHub 업로드 (2026-12-09): https://github.com/cotj5953-pixel/myapp2 `main` 브랜치, 첫 커밋 98a8705
   - 커밋 작성자(이 폴더에만 설정): cotj5953-pixel / cotj5953-pixel@users.noreply.github.com (실제 이메일 비공개)
 

@@ -5,6 +5,7 @@ import CopyButton from "@/components/CopyButton";
 import FavoriteButton from "@/components/FavoriteButton";
 import FinancialTable from "@/components/FinancialTable";
 import GradeCell from "@/components/GradeCell";
+import ProjectHistory from "@/components/ProjectHistory";
 import RankChange from "@/components/RankChange";
 import { getContractorByRank } from "@/lib/data";
 import { agencyRatings, companySummaryLine, formatJo, formatNumber } from "@/lib/format";
@@ -49,6 +50,13 @@ export default async function CompanyPage({ params }: { params: Promise<{ rank: 
         <h2 className="text-sm font-semibold text-gray-700">재무제표 (최근 3년)</h2>
         <div className="mt-2">
           <FinancialTable financials={company.financials} />
+        </div>
+      </section>
+
+      <section className="rounded-lg border border-gray-200 p-4">
+        <h2 className="text-sm font-semibold text-gray-700">시공이력</h2>
+        <div className="mt-2">
+          <ProjectHistory projects={company.projects} />
         </div>
       </section>
 
